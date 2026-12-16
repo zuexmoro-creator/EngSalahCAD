@@ -5,6 +5,7 @@ import org.json.JSONObject
 import java.io.File
 import com.engsalah.cad.model.Drawing
 import com.engsalah.cad.model.Entity
+import com.engsalah.cad.model.EntityIds
 import com.engsalah.cad.model.Layer
 import com.engsalah.cad.model.Point3
 
@@ -55,6 +56,7 @@ class DwgParser(private val context: Context) {
             when (e.getString("type")) {
                 "LINE" -> entities.add(
                     Entity.Line(
+                        id = EntityIds.next(),
                         layer = layer, rgb = rgb,
                         start = Point3(e.getDouble("x1"), e.getDouble("y1"), e.optDouble("z1", 0.0)),
                         end = Point3(e.getDouble("x2"), e.getDouble("y2"), e.optDouble("z2", 0.0))
@@ -62,6 +64,7 @@ class DwgParser(private val context: Context) {
                 )
                 "CIRCLE" -> entities.add(
                     Entity.CircleEntity(
+                        id = EntityIds.next(),
                         layer = layer, rgb = rgb,
                         center = Point3(e.getDouble("cx"), e.getDouble("cy"), e.optDouble("cz", 0.0)),
                         radius = e.getDouble("r")
@@ -69,6 +72,7 @@ class DwgParser(private val context: Context) {
                 )
                 "ARC" -> entities.add(
                     Entity.ArcEntity(
+                        id = EntityIds.next(),
                         layer = layer, rgb = rgb,
                         center = Point3(e.getDouble("cx"), e.getDouble("cy"), e.optDouble("cz", 0.0)),
                         radius = e.getDouble("r"),
@@ -86,6 +90,7 @@ class DwgParser(private val context: Context) {
                     }
                     entities.add(
                         Entity.Polyline(
+                            id = EntityIds.next(),
                             layer = layer, rgb = rgb,
                             points = points,
                             closed = e.optBoolean("closed", false)
@@ -94,6 +99,7 @@ class DwgParser(private val context: Context) {
                 }
                 "TEXT" -> entities.add(
                     Entity.TextEntity(
+                        id = EntityIds.next(),
                         layer = layer, rgb = rgb,
                         position = Point3(e.getDouble("x"), e.getDouble("y"), e.optDouble("z", 0.0)),
                         height = e.getDouble("h"),
